@@ -1,0 +1,4 @@
+package com.project.lovableClone.dto.subscription;
+
+public record CheckoutResponse(String checkoutUrl) {
+}
