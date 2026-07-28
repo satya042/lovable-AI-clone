@@ -1,14 +1,22 @@
 package com.project.lovableClone.service;
 
-import com.project.lovableClone.dto.subscription.CheckoutRequest;
-import com.project.lovableClone.dto.subscription.CheckoutResponse;
-import com.project.lovableClone.dto.subscription.PortalResponse;
 import com.project.lovableClone.dto.subscription.SubscriptionResponse;
+import com.project.lovableClone.entity.enums.SubscriptionStatus;
+
+import java.time.LocalDateTime;
 
 public interface SubscriptionService {
-    SubscriptionResponse getCurrentSubscription(Long userId);
+    SubscriptionResponse getCurrentSubscription();
 
-    CheckoutResponse createCheckoutSessionUrl(CheckoutRequest request, Long userId);
+    void activateSubscription(Long userId, Long planId, String subscriptionId, String customerId);
 
-    PortalResponse openCustomerPortal(Long userId);
+    void updateSubscription(String gatewaySubscriptionId, SubscriptionStatus status, LocalDateTime periodStart, LocalDateTime periodEnd, Boolean cancelAtPeriodEnd, Long planId);
+
+    void cancelSubscription(String gatewaySubscriptionId);
+
+    void renewSubscriptionPeriod(String subId, LocalDateTime periodStart, LocalDateTime periodEnd);
+
+    void markSubscriptionPastDue(String subId);
+
+    boolean canCreateNewProject();
 }

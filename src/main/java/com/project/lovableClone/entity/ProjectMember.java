@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Table(name = "project_members")
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class ProjectMember {
+public class    ProjectMember {
 
     @EmbeddedId
     ProjectMemberId id;
@@ -28,7 +28,7 @@ public class ProjectMember {
     @MapsId("userId")
     User user;
 
-    @Enumerated
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     ProjectRole projectRole;
 
