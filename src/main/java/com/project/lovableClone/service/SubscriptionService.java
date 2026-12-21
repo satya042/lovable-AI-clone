@@ -14,9 +14,9 @@ public interface SubscriptionService {
 
     void cancelSubscription(String gatewaySubscriptionId);
 
-    void renewSubscriptionPeriod(String subId, LocalDateTime periodStart, LocalDateTime periodEnd);
+    void renewSubscriptionPeriod(String gatewaySubscriptionId, LocalDateTime periodStart, LocalDateTime periodEnd);
 
-    void markSubscriptionPastDue(String subId);
+    void markSubscriptionPastDue(String gatewaySubscriptionId);
 
     boolean canCreateNewProject();
 }

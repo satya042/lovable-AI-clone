@@ -113,7 +113,8 @@ public class StripePaymentProcessor implements PaymentProcessor {
                     handleCustomerSubscriptionUpdated((Subscription) stripeObject); // when user cancels, upgrades or any updates
             case "customer.subscription.deleted" ->
                     handleCustomerSubscriptionDeleted((Subscription) stripeObject); // when subscription ends, revoke the access
-            case "invoice.paid" -> handleInvoicePaid((Invoice) stripeObject); // when invoice is paid
+            case "invoice.paid" ->
+                    handleInvoicePaid((Invoice) stripeObject); // when invoice is paid
             case "invoice.payment_failed" ->
                     handleInvoicePaymentFailed((Invoice) stripeObject); // when invoice is not paid, mark as PAST_DUE
             default -> log.debug("Ignoring the event: {}", type);
@@ -185,12 +186,7 @@ public class StripePaymentProcessor implements PaymentProcessor {
             LocalDateTime periodStart = toLocalDateTime(item.getCurrentPeriodStart());
             LocalDateTime periodEnd = toLocalDateTime(item.getCurrentPeriodEnd());
 
-            subscriptionService.renewSubscriptionPeriod(
-                    subId,
-                    periodStart,
-                    periodEnd
-            );
-
+            subscriptionService.renewSubscriptionPeriod(subId, periodStart, periodEnd);
         } catch (StripeException e) {
             throw new RuntimeException(e);
         }

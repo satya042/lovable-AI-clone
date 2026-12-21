@@ -39,9 +39,9 @@ public class ChatMessage {
     @OrderBy("sequenceOrder ASC")
     List<ChatEvent> events; // empty unless ASSISTANT role
 
-    private String toolCalls; // JSON Array of Tools called
+//    private String toolCalls; // JSON Array of Tools called
 
-    private Integer tokenUsed = 0;
+    private Integer tokensUsed = 0;
 
     @CreationTimestamp
     private LocalDateTime createdAt;

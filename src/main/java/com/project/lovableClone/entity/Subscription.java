@@ -33,7 +33,7 @@ public class Subscription {
     private String stripeSubscriptionId;
     private LocalDateTime currentPeriodStart;
     private LocalDateTime currentPeriodEnd;
-    private Boolean cancelAtPeriodEnd;
+    private Boolean cancelAtPeriodEnd = false;
 
     @CreationTimestamp
     private LocalDateTime createAt;

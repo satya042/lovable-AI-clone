@@ -1,11 +1,11 @@
 package com.project.lovableClone.dto.subscription;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 
 public record SubscriptionResponse(
         PlanResponse plan,
         String status,
-        Instant periodEnd,
+        LocalDateTime currentPeriodEnd,
         Long tokensUsedThisCycle
 ) {
 }

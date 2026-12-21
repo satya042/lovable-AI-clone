@@ -30,7 +30,7 @@ public class ChatEvent {
     @Column(nullable = false)
     Integer sequenceOrder;
 
-    @Column(columnDefinition = "text")
+    @Column(columnDefinition = "text") //for postgress db, telling that this field/content can be huge
     String content;
 
     String filePath; // NULL unless FILE_EDIT

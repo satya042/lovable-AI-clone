@@ -30,7 +30,7 @@ public class BillingController {
     private final SubscriptionService subscriptionService;
     private final PaymentProcessor paymentProcessor;
 
-    @Value("${stripe.secret}")
+    @Value("${stripe.webhook.secret}")
     private String webhookSecret;
 
     @GetMapping("/api/plans")
@@ -59,7 +59,7 @@ public class BillingController {
             @RequestBody String payload,
             @RequestHeader("Stripe-Signature") String sigHeader) {
         try {
-            Event event = Webhook.constructEvent(payload, sigHeader, webhookSecret);
+            Event event = Webhook.constructEvent(payload, sigHeader, webhookSecret); //verifying is the event is actually coming from my stripe backend/cli
 
             EventDataObjectDeserializer deserializer = event.getDataObjectDeserializer();
             StripeObject stripeObject = null;

@@ -8,6 +8,7 @@ import com.project.lovableClone.entity.ProjectMember;
 import com.project.lovableClone.entity.ProjectMemberId;
 import com.project.lovableClone.entity.User;
 import com.project.lovableClone.entity.enums.ProjectRole;
+import com.project.lovableClone.exception.BadRequestException;
 import com.project.lovableClone.exception.ResourceNotFoundException;
 import com.project.lovableClone.mapper.ProjectMapper;
 import com.project.lovableClone.repository.ProjectMemberRepository;
@@ -15,6 +16,8 @@ import com.project.lovableClone.repository.ProjectRepository;
 import com.project.lovableClone.repository.UserRepository;
 import com.project.lovableClone.security.AuthUtil;
 import com.project.lovableClone.service.ProjectService;
+import com.project.lovableClone.service.ProjectTemplateService;
+import com.project.lovableClone.service.SubscriptionService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -32,6 +35,8 @@ public class ProjectServiceImpl implements ProjectService {
     private final UserRepository userRepository;
     private final ProjectMapper projectMapper;
     private final ProjectMemberRepository projectMemberRepository;
+    private final SubscriptionService subscriptionService;
+    private final ProjectTemplateService projectTemplateService;
     private final AuthUtil authUtil;
 
     @Override
@@ -56,8 +61,13 @@ public class ProjectServiceImpl implements ProjectService {
 
     @Override
     public ProjectResponse createProject(ProjectRequest request) {
+
+        if(!subscriptionService.canCreateNewProject()) {
+            throw new BadRequestException("User cannot create a New project with current Plan, Upgrade plan now.");
+        }
+
         Long userId = authUtil.getCurrentUserId();
-//        User owner = userRepository.findById(userId).orElseThrow(()-> new ResourceNotFoundException("user not found with username: " + userId));
+//      User owner = userRepository.findById(userId).orElseThrow(()-> new ResourceNotFoundException("user not found with username: " + userId));
         User owner = userRepository.getReferenceById(userId);
         Project project = Project.builder().name(request.name()).isPublic(false).build();
         project = projectRepository.save(project);
@@ -73,6 +83,7 @@ public class ProjectServiceImpl implements ProjectService {
                 .build();
 
         projectMemberRepository.save(projectMember);
+        projectTemplateService.initializeProjectFromTemplate(project.getId());
         return projectMapper.toProjectResponse(project);
     }
 
